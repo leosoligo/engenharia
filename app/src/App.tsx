@@ -131,6 +131,7 @@ export default function App() {
           <button onClick={saveFile} title="Salva sondagens, cargas e parâmetros em um arquivo .json">💾 Salvar projeto</button>
           <button onClick={() => fileRef.current?.click()} title="Abre um arquivo salvo anteriormente">📂 Abrir projeto</button>
           <input ref={fileRef} type="file" accept=".json,application/json" hidden onChange={(e) => void openFile(e)} />
+          {servidor && <button className="ghost" onClick={() => void fetch('logout', { method: 'POST', redirect: 'manual' }).then(() => location.reload())} title="Encerra a sessão neste navegador">Sair</button>}
           {servidor && <button onClick={() => setServidorAberto(true)} title="Salva e abre projetos guardados no servidor do Estakalc (no computador que hospeda o programa)">☁ Servidor</button>}
           <button onClick={resetProject} className="ghost">Limpar projeto</button>
         </div>

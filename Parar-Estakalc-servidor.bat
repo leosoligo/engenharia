@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-if not defined ESTAKALC_FUNNEL_PORTA set ESTAKALC_FUNNEL_PORTA=8443
-tailscale funnel --https=%ESTAKALC_FUNNEL_PORTA% off
-echo  Funnel do Estakalc desligado (porta %ESTAKALC_FUNNEL_PORTA%). Outros funnels nao foram alterados.
+if not defined ESTAKALC_CAMINHO set ESTAKALC_CAMINHO=/estakalc
+tailscale funnel --https=443 --set-path %ESTAKALC_CAMINHO% off
+echo  Funnel do Estakalc desligado (caminho %ESTAKALC_CAMINHO%). Os outros projetos nao foram alterados.
 pause
