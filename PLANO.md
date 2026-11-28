@@ -340,3 +340,6 @@ Coluna opcional `area` (cm²) no CSV de cargas: área real da seção quando dif
 
 ## 39. Arranjos retangulares de 8 e 12 estacas (v1.22)
 Novos arranjos em `layoutsFor`: 8 estacas em 4×2 (`8x`) e 2×4 (`8y`); 12 estacas em 6×2 (`12a`) e 2×6 (`12b`). Úteis para núcleos rígidos com momento forte, onde se quer bloco estreito e comprido (evita sobrepor blocos vizinhos). Também novos parâmetros internos de otimização: `tipUsePctByMethod` (percentual de ponta por método), `pileCountWindow` (quantos números de estacas acima do inicial são tentados; padrão 3) e `blockFckMax` (fck máximo do bloco; padrão 40). Nota: com pilar mais largo que o espaçamento das estacas (núcleo em U de 2,15 m sobre estacas a 2,1 m), a seção S2 do CEB-70 reprova; o bloco só fecha pelo método de bielas (Blévot), a conferir com modelo refinado.
+
+## 40. Importação do Eberick: casos simples com duas letras (v1.23)
+O leitor do relatório de esforços tratava casos simples com duas letras no sufixo (ex.: "Subpressão (AS)") como combinação; como esse caso vem zerado, ele virava a combinação de N mínimo e entrava no ELS/ELU com carga nula. O sufixo agora aceita 1 ou 2 letras (`(G1)`, `(V0)`, `(A)`, `(AS)`). Teste novo em `eberick.test.ts`.
