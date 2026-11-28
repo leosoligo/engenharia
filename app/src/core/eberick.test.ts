@@ -52,4 +52,10 @@ describe('Importação do relatório de fundações do Eberick', () => {
     const m = matchSections(p, r.sections)
     expect(Object.entries(m).every(([b, pn]) => pn === b.replace('B', 'P'))).toBe(true)
   })
+  it('caso simples com duas letras ("Subpressão (AS)") não vira combinação', () => {
+    const hdr = ['Combinação', 'N\n(tf)', 'Mx \n (kgf.m)', 'My \n (kgf.m)', 'Vx \n (tf)', 'Vy \n (tf)', 'Mt\n(kgf/m)']
+    const r = parseEberick([['Fundação B1', null, null, null, null, null, null], hdr, ['Subpressão (AS)', 0, 0, 0, 0, 0, 0], ['Água (A)', 1, 0, 0, 0, 0, 0], ['G1+G2+Q', 10, 100, 50, 1, 2, 0]])
+    expect(r.foundations[0].cases.map((c) => c.name)).toEqual(['Subpressão (AS)', 'Água (A)'])
+    expect(r.foundations[0].combos.map((c) => c.name)).toEqual(['G1+G2+Q'])
+  })
 })

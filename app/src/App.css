@@ -306,3 +306,7 @@ table.pile-t th, table.pile-t td { text-align: right; white-space: nowrap; } tab
 table.pile-t td.ut { position: relative; min-width: 110px; } table.pile-t td.ut .bar { position: absolute; left: 0; top: 18%; bottom: 18%; border-radius: 0 3px 3px 0; opacity: .25; } table.pile-t td.ut .bar.ok { background: var(--ok); } table.pile-t td.ut .bar.warn { background: var(--warn); } table.pile-t td.ut .bar.bad { background: var(--bad); } table.pile-t td.ut b { position: relative; }
 
 .stack { display: grid; gap: 12px; align-content: start; min-width: 0; }
+
+/* diálogo de projetos no servidor */
+.modal-fundo { position: fixed; inset: 0; background: rgba(0, 0, 0, .45); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
+.modal-fundo .modal { max-height: 90vh; overflow: auto; display: flex; flex-direction: column; gap: 12px; }

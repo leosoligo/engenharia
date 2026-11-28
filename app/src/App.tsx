@@ -12,6 +12,7 @@ import BatchPage from './pages/BatchPage'
 import AdvancedPage from './pages/AdvancedPage'
 import ParamsPage from './pages/ParamsPage'
 import { unitsOf } from './ui/units'
+import ServerProjects, { servidorDisponivel } from './ui/ServerProjects'
 
 type Step = 'solo' | 'cargas' | 'criterios' | 'resultados' | 'lote' | 'parametros' | 'avancado'
 
@@ -34,6 +35,10 @@ export default function App() {
   const [resultsMounted, setResultsMounted] = useState(false)
   if (step === 'resultados' && !resultsMounted) setResultsMounted(true)
   const fileRef = useRef<HTMLInputElement>(null)
+  // servidor do Estakalc (hospedado no seu computador): habilita salvar/abrir projetos na nuvem própria
+  const [servidor, setServidor] = useState(false)
+  const [servidorAberto, setServidorAberto] = useState(false)
+  useEffect(() => { void servidorDisponivel().then(setServidor) }, [])
   // cálculo em andamento: vive aqui para continuar e aparecer em qualquer tela
   const [job, setJob] = useState<Job | undefined>()
   const [batchErrors, setBatchErrors] = useState<Record<string, string>>({})
@@ -86,12 +91,9 @@ export default function App() {
   }
   const fileSlug = (project.name ?? '').trim().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '')
   const saveFile = () => download(`${fileSlug || 'projeto-estakalc'}.json`, JSON.stringify({ estakalc: 1, project, settings }, replacer, 1), 'application/json;charset=utf-8')
-  const openFile = async (e: ChangeEvent<HTMLInputElement>) => {
-    const f = e.target.files?.[0]
-    e.target.value = ''
-    if (!f) return
+  const abrirTexto = (texto: string) => {
     try {
-      const d = JSON.parse(await f.text(), reviver) as { estakalc?: number; project?: Partial<Project>; settings?: Partial<Settings> }
+      const d = JSON.parse(texto, reviver) as { estakalc?: number; project?: Partial<Project>; settings?: Partial<Settings> }
       if (!d.estakalc || !d.project) throw new Error('não é um arquivo de projeto do Estakalc')
       setProject({ ...EMPTY_PROJECT, ...d.project })
       if (d.settings) setSettings(normalizeSettings(d.settings))
@@ -101,9 +103,15 @@ export default function App() {
       alert(`Não foi possível abrir o projeto: ${(err as Error).message}.`)
     }
   }
+  const openFile = async (e: ChangeEvent<HTMLInputElement>) => {
+    const f = e.target.files?.[0]
+    e.target.value = ''
+    if (f) abrirTexto(await f.text())
+  }
 
   return (
     <div className="app">
+      {servidorAberto && <ServerProjects nomeAtual={fileSlug} conteudo={() => JSON.stringify({ estakalc: 1, project, settings }, replacer, 1)} onAbrir={(t) => abrirTexto(t)} onFechar={() => setServidorAberto(false)} />}
       <header className="topbar">
         <div className="brand">
           <svg viewBox="0 0 32 32" aria-hidden><rect x="4" y="5" width="24" height="6" rx="1.5" fill="currentColor" /><rect x="7" y="13" width="4" height="14" rx="1" fill="currentColor" opacity=".7" /><rect x="14" y="13" width="4" height="14" rx="1" fill="currentColor" opacity=".7" /><rect x="21" y="13" width="4" height="14" rx="1" fill="currentColor" opacity=".7" /></svg>
@@ -123,6 +131,8 @@ export default function App() {
           <button onClick={saveFile} title="Salva sondagens, cargas e parâmetros em um arquivo .json">💾 Salvar projeto</button>
           <button onClick={() => fileRef.current?.click()} title="Abre um arquivo salvo anteriormente">📂 Abrir projeto</button>
           <input ref={fileRef} type="file" accept=".json,application/json" hidden onChange={(e) => void openFile(e)} />
+          {servidor && <button className="ghost" onClick={() => void fetch('logout', { method: 'POST', redirect: 'manual' }).then(() => location.reload())} title="Encerra a sessão neste navegador">Sair</button>}
+          {servidor && <button onClick={() => setServidorAberto(true)} title="Salva e abre projetos guardados no servidor do Estakalc (no computador que hospeda o programa)">☁ Servidor</button>}
           <button onClick={resetProject} className="ghost">Limpar projeto</button>
         </div>
       </header>

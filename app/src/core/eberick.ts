@@ -83,7 +83,7 @@ export function parseEberick(rows: Cell[][]): EberickParse {
     const f = fac.map((x, k) => (x ?? (k === 0 || k >= 3 && k <= 4 ? G : G / 1000)))
     const row: EberickRow = { name: c0, N: v[0] * f[0], Mx: v[1] * f[1], My: v[2] * f[2], Vx: v[3] * f[3], Vy: v[4] * f[4], Mt: v[5] * f[5] }
     // caso simples termina com "(G1)", "(V2)" etc.; combinação contém "+"
-    if (/\([A-Za-z]\d*\)\s*$/.test(c0)) cur.cases.push(row)
+    if (/\([A-Za-z]{1,2}\d*\)\s*$/.test(c0)) cur.cases.push(row)
     else cur.combos.push(row)
   }
   if (foundations.length === 0) warnings.push('Nenhum elemento "Fundação …" foi reconhecido: o arquivo não parece ser o relatório de esforços do Eberick.')
