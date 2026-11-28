@@ -5,3 +5,6 @@ app/dist/
 node_modules/
 .claude/settings.local.json
 samples/cargas-RCI-T1.csv
+
+# dados do servidor (projetos salvos, histórico e senha): nunca versionar
+dados/
