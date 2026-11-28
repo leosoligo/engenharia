@@ -12,6 +12,15 @@ O Estakalc roda no seu computador e fica acessível de qualquer lugar, **mesmo p
 
 O script publica **só o caminho `/estakalc`** (`tailscale funnel --bg --set-path /estakalc 8787`), sem tocar no que já está publicado (por exemplo o `/` do outro projeto). Confira com `tailscale funnel status`. Se o Tailscale não remover o prefixo `/estakalc` ao repassar a requisição, o servidor funciona do mesmo jeito (aceita com e sem o prefixo).
 
+## Iniciar sempre com o Windows
+Dê dois cliques em **`Instalar-Servico-Estakalc.bat`** (ele pede permissão de administrador). Isso registra a tarefa **"Estakalc Servidor"** no Agendador de Tarefas:
+- inicia **ao ligar o computador**, antes de qualquer login (conta SYSTEM), publica o caminho no Funnel (tentando de novo até o Tailscale ficar pronto) e **reinicia sozinha** se o servidor cair;
+- o log fica em `dados\servidor.log`;
+- se o Node.js foi instalado só para o seu usuário, use `Instalar-Servico-Estakalc.bat usuario` (inicia quando você entra no Windows);
+- a pasta `dados` passa a ser acessível só por SYSTEM, administradores e você.
+
+Para ver ou parar: Agendador de Tarefas > "Estakalc Servidor". Para remover: **`Remover-Servico-Estakalc.bat`** (mantém os dados). Com o serviço instalado, não rode também `Iniciar-Estakalc-servidor.bat` (a porta já está em uso). Depois de um `git pull`, reinicie a tarefa (ou reinicie o computador) para usar a versão nova.
+
 ## Usuários
 - Sem `dados/usuarios.json`, vale o usuário único `estakalc` com a senha definida no primeiro uso (ou em `ESTAKALC_SENHA`).
 - Para dar acesso a outras pessoas, cada uma com a própria senha: `node server/estakalc-server.mjs usuario adicionar maria` (pede a senha, mínimo 8 caracteres). Também: `usuario listar` e `usuario remover maria`. Quando existe `usuarios.json`, só esses usuários entram. Todos os usuários veem os mesmos projetos.
